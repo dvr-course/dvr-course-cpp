@@ -227,6 +227,7 @@ struct Pipeline {
   std::unique_ptr<Impl> impl;
 
   bool running{false};
+  bool initialized{false};
 };
 
 } // dvr_course

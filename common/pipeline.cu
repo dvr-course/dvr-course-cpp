@@ -1310,7 +1310,8 @@ void Pipeline::launch() {
     abort();
   }
 
-  if (!running) {
+  if (!initialized) {
+    initialized = true;
     impl->init(fb, camera);
     // as side effect, isRunning() polls events for the first time:
     isRunning();
@@ -1383,7 +1384,8 @@ void Pipeline::launch2D(const vec2i ldims)
     abort();
   }
 
-  if (!running) {
+  if (!initialized) {
+    initialized = true;
     impl->init(fb, camera);
     // as side effect, isRunning() polls events for the first time:
     isRunning();
